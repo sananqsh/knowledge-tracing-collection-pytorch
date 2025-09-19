@@ -1,42 +1,158 @@
 {
-    "train_config": {
-        "batch_size": 256,
-        "num_epochs": 100,
-        "train_ratio": 0.9,
-        "learning_rate": 0.001,
-        "optimizer": "adam",
-        "seq_len": 100
-    },
     "dkt": {
-        "emb_size": 100,
-        "hidden_size": 100
+        "hidden_dim": 100,
+        "nlayers": 1,
+        "dropout": 0.3
     },
     "dkt+": {
-        "emb_size": 100,
-        "hidden_size": 100,
-        "lambda_r": 0.01,
-        "lambda_w1": 0.003,
-        "lambda_w2": 3.0
+        "hidden_dim": 200,
+        "nlayers": 1,
+        "dropout": 0.3
     },
     "dkvmn": {
         "dim_s": 50,
-        "size_m": 20
+        "size_m": 20,
+        "dropout": 0.3
     },
     "sakt": {
         "n": 100,
-        "d": 100,
-        "num_attn_heads": 5,
+        "d": 256,
+        "num_attn_heads": 8,
         "dropout": 0.2
     },
-    "saint": {
+    "enhanced_sakt": {
         "n": 100,
-        "d": 30,
-        "num_attn_heads": 5,
-        "dropout": 0.6
+        "d": 256,
+        "num_attn_heads": 8,
+        "dropout": 0.2,
+        "temporal_dim": 3,
+        "attempt_dim": 2,
+        "use_features": true,
+        "feature_fusion_strategy": "concatenate",
+        "feature_dropout": 0.1
     },
     "gkt": {
-        "hidden_size": 30,
-        "num_attn_heads": 2,
+        "d": 256,
+        "heads": 8,
+        "dropout": 0.2,
         "method": "PAM"
+    },
+    "train_config": {
+        "batch_size": 64,
+        "num_epochs": 200,
+        "train_ratio": 0.8,
+        "learning_rate": 0.001,
+        "optimizer": "adam",
+        "seq_len": 200,
+        "early_stopping": {
+            "enabled": true,
+            "patience": 20,
+            "min_delta": 0.001
+        },
+        "lr_scheduler": {
+            "enabled": true,
+            "type": "reduce_on_plateau",
+            "factor": 0.5,
+            "patience": 10
+        },
+        "gradient_clipping": {
+            "enabled": true,
+            "max_norm": 1.0
+        }
+    },
+    "feature_config": {
+        "temporal_features": {
+            "enabled": true,
+            "features": ["startTime", "endTime", "timeTaken"],
+            "normalization": "standard",
+            "log_transform": ["timeTaken"],
+            "noise_std": 0.01
+        },
+        "attempt_features": {
+            "enabled": true,
+            "features": ["attemptCount", "hintCount"],
+            "normalization": "standard",
+            "clip_max": {
+                "attemptCount": 10,
+                "hintCount": 5
+            }
+        },
+        "feature_engineering": {
+            "create_time_intervals": true,
+            "create_attempt_ratios": true,
+            "binning": {
+                "time_bins": 10,
+                "attempt_bins": 5
+            }
+        }
+    },
+    "evaluation_config": {
+        "metrics": ["auc", "accuracy", "precision", "recall", "f1"],
+        "save_predictions": true,
+        "save_attention_weights": false,
+        "cross_validation": {
+            "enabled": false,
+            "folds": 5,
+            "stratified": true
+        }
+    },
+    "dataset_specific": {
+        "ASSIST2019": {
+            "min_interactions": 10,
+            "max_interactions": 500,
+            "skill_threshold": 5,
+            "user_threshold": 3,
+            "handle_missing": {
+                "temporal": "interpolate",
+                "attempt": "zero_fill"
+            }
+        },
+        "ASSIST2015": {
+            "min_interactions": 10,
+            "max_interactions": 500,
+            "skill_threshold": 5,
+            "user_threshold": 3,
+            "handle_missing": {
+                "temporal": "interpolate",
+                "attempt": "zero_fill"
+            }
+        },
+        "ASSIST2009": {
+            "min_interactions": 5,
+            "max_interactions": 1000,
+            "skill_threshold": 3
+        }
+    },
+    "model_specific": {
+        "sakt_with_features": {
+            "attention_temperature": 1.0,
+            "feature_attention": {
+                "enabled": true,
+                "separate_attention": false
+            },
+            "positional_encoding": {
+                "type": "learnable",
+                "max_len": 1000
+            }
+        }
+    },
+    "logging": {
+        "log_level": "INFO",
+        "log_interval": 10,
+        "save_logs": true,
+        "tensorboard": {
+            "enabled": false,
+            "log_dir": "logs"
+        },
+        "wandb": {
+            "enabled": false,
+            "project_name": "knowledge_tracing",
+            "entity": null
+        }
+    },
+    "reproducibility": {
+        "seed": 42,
+        "deterministic": true,
+        "benchmark": false
     }
 }

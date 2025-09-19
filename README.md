@@ -22,6 +22,12 @@ Also, you can use the [ASSISTment2015](https://sites.google.com/site/assistments
 datasets/ASSIST2015/
 ```
 
+Finally, you can use the [ASSISTment2019](https://drive.google.com/file/d/1sc8plh0AkEB8OgdguMjuOpizjzBZK310/view?usp=drive_link) "skill-builder" dataset. Similarly you need to download them on the following path:
+
+```
+dataset/ASSIST2019/
+```
+
 Other datasets, [Algebra 2005-2006](https://pslcdatashop.web.cmu.edu/KDDCup/downloads.jsp) and [Statics 2011](https://pslcdatashop.web.cmu.edu/DatasetInfo?datasetId=507) dataset can be used to train your knowledge tracing model. The pathes to download each dataset are as follows:
 
 ```
@@ -68,7 +74,7 @@ datasets/Statics2011
 
 ## Training Results
 
-![](assets/img/20220616140857.png)  
+![](assets/img/20220616140857.png)
 
 ### Training Configurations
 |Dataset|Configurations|

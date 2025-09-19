@@ -14,7 +14,8 @@ DATASET_DIR = "datasets/ASSIST2015/"
 
 
 class ASSIST2015(Dataset):
-    def __init__(self, seq_len, dataset_dir=DATASET_DIR) -> None:
+    ## TODO: Fix tof
+    def __init__(self, seq_len, dataset_dir=DATASET_DIR, use_features=True) -> None:
         super().__init__()
 
         self.dataset_dir = dataset_dir
@@ -49,6 +50,7 @@ class ASSIST2015(Dataset):
         self.len = len(self.q_seqs)
 
     def __getitem__(self, index):
+        print(index)
         return self.q_seqs[index], self.r_seqs[index]
 
     def __len__(self):
